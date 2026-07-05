@@ -1,0 +1,116 @@
+import os
+from flask import Blueprint, redirect, url_for, session, request
+from authlib.integrations.flask_client import OAuth
+from app.models import db, User
+
+auth_bp = Blueprint('auth', __name__)
+oauth = OAuth()
+
+def init_oauth(app):
+    oauth.init_app(app)
+    oauth.register(
+        name='google',
+        client_id=os.getenv('GOOGLE_CLIENT_ID', 'mock-google-client-id'),
+        client_secret=os.getenv('GOOGLE_CLIENT_SECRET', 'mock-google-client-secret'),
+        server_metadata_url='https://accounts.google.com/.well-known/openid-configuration',
+        client_kwargs={
+            'scope': 'openid email profile'
+        }
+    )
+
+    oauth.register(
+        name='fathom',
+        client_id=os.getenv('FATHOM_CLIENT_ID', 'mock-fathom-client-id'),
+        client_secret=os.getenv('FATHOM_CLIENT_SECRET', 'mock-fathom-client-secret'),
+        authorize_url='https://fathom.video/oauth/authorize',
+        access_token_url='https://fathom.video/oauth/token',
+        client_kwargs={
+            'scope': 'mcp'
+        }
+    )
+
+@auth_bp.route('/login/google')
+def login_google():
+    if os.getenv('FLASK_ENV') == 'development' or 'mock' in os.getenv('GOOGLE_CLIENT_ID', 'mock'):
+        return redirect(url_for('auth.authorize_google_mock'))
+    redirect_uri = url_for('auth.authorize_google', _external=True)
+    return oauth.google.authorize_redirect(redirect_uri)
+
+@auth_bp.route('/auth/google/callback/mock')
+def authorize_google_mock():
+    # Mock login for testing/sandbox
+    email = "testfounder@yc.com"
+    name = "Test Founder"
+    google_id = "mock_google_123"
+
+    user = User.query.filter_by(email=email).first()
+    if not user:
+        user = User(email=email, name=name, google_id=google_id)
+        db.session.add(user)
+        db.session.commit()
+
+    session['user_id'] = user.id
+    return redirect(url_for('main.dashboard'))
+
+@auth_bp.route('/auth/google/callback')
+def authorize_google():
+    token = oauth.google.authorize_access_token()
+    userinfo = token.get('userinfo')
+
+    if userinfo:
+        email = userinfo.get('email')
+        name = userinfo.get('name')
+        google_id = userinfo.get('sub')
+
+        user = User.query.filter_by(email=email).first()
+        if not user:
+            user = User(email=email, name=name, google_id=google_id)
+            db.session.add(user)
+            db.session.commit()
+
+        session['user_id'] = user.id
+
+    return redirect(url_for('main.dashboard'))
+
+@auth_bp.route('/logout')
+def logout():
+    session.pop('user_id', None)
+    return redirect(url_for('main.index'))
+
+@auth_bp.route('/login/fathom')
+def login_fathom():
+    if 'user_id' not in session:
+        return redirect(url_for('auth.login_google'))
+
+    if os.getenv('FLASK_ENV') == 'development' or 'mock' in os.getenv('FATHOM_CLIENT_ID', 'mock'):
+        return redirect(url_for('auth.authorize_fathom_mock'))
+
+    redirect_uri = url_for('auth.authorize_fathom', _external=True)
+    return oauth.fathom.authorize_redirect(redirect_uri)
+
+@auth_bp.route('/auth/fathom/callback/mock')
+def authorize_fathom_mock():
+    if 'user_id' not in session:
+        return redirect(url_for('auth.login_google'))
+
+    user = User.query.get(session['user_id'])
+    user.fathom_access_token = 'mock_fathom_access_token_123'
+    user.fathom_refresh_token = 'mock_fathom_refresh_token_456'
+    user.fathom_expires_at = 9999999999
+    db.session.commit()
+    return redirect(url_for('main.dashboard'))
+
+@auth_bp.route('/auth/fathom/callback')
+def authorize_fathom():
+    if 'user_id' not in session:
+        return redirect(url_for('auth.login_google'))
+
+    token = oauth.fathom.authorize_access_token()
+    user = User.query.get(session['user_id'])
+    if user and token:
+        user.fathom_access_token = token.get('access_token')
+        user.fathom_refresh_token = token.get('refresh_token')
+        user.fathom_expires_at = token.get('expires_at')
+        db.session.commit()
+
+    return redirect(url_for('main.dashboard'))

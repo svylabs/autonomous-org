@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FeatureClose - Pricing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+
+    <!-- Nav -->
+    <nav class="bg-white shadow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="/" class="text-xl font-bold text-blue-600">FeatureClose</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="/pricing" class="text-gray-500 hover:text-gray-900">Pricing</a>
+                    {% if session.get('user_id') %}
+                        <a href="/dashboard" class="text-gray-500 hover:text-gray-900">Dashboard</a>
+                        <a href="/logout" class="text-gray-500 hover:text-gray-900">Logout</a>
+                    {% else %}
+                        <a href="/login/google" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">Login with Google</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Pricing Section -->
+    <div class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                    Simple, transparent pricing
+                </h2>
+                <p class="mt-4 text-xl text-gray-500">
+                    Stop losing deals to missing features. Start closing.
+                </p>
+            </div>
+
+            <div class="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <!-- Free Tier -->
+                <div class="border border-gray-200 rounded-lg shadow-sm divide-y divide-gray-200 bg-white">
+                    <div class="p-6">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900">Starter</h3>
+                        <p class="mt-4 text-sm text-gray-500">Perfect for indie hackers and solo founders.</p>
+                        <p class="mt-8">
+                            <span class="text-4xl font-extrabold text-gray-900">$0</span>
+                            <span class="text-base font-medium text-gray-500">/mo</span>
+                        </p>
+                        <a href="/login/google" class="mt-8 block w-full bg-blue-50 border border-blue-200 text-blue-700 rounded-md py-2 text-sm font-semibold text-center hover:bg-blue-100">Get started</a>
+                    </div>
+                    <div class="pt-6 pb-8 px-6">
+                        <h4 class="text-sm font-medium text-gray-900 tracking-wide uppercase">What's included</h4>
+                        <ul class="mt-4 space-y-3">
+                            <li class="flex space-x-3 text-sm text-gray-500">
+                                <span>- Track up to 10 feature promises</span>
+                            </li>
+                            <li class="flex space-x-3 text-sm text-gray-500">
+                                <span>- Manual entry only</span>
+                            </li>
+                            <li class="flex space-x-3 text-sm text-gray-500">
+                                <span>- Email draft generation</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Pro Tier -->
+                <div class="border border-blue-500 rounded-lg shadow-lg divide-y divide-gray-200 bg-white relative">
+                    <div class="absolute top-0 right-0 -mr-2 -mt-2">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                            Most Popular
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900">Pro</h3>
+                        <p class="mt-4 text-sm text-gray-500">For early-stage YC founders scaling their sales.</p>
+                        <p class="mt-8">
+                            <span class="text-4xl font-extrabold text-gray-900">$49</span>
+                            <span class="text-base font-medium text-gray-500">/mo</span>
+                        </p>
+                        <a href="/login/google" class="mt-8 block w-full bg-blue-600 border border-transparent rounded-md py-2 text-sm font-semibold text-white text-center hover:bg-blue-700">Start 14-day free trial</a>
+                    </div>
+                    <div class="pt-6 pb-8 px-6">
+                        <h4 class="text-sm font-medium text-gray-900 tracking-wide uppercase">What's included</h4>
+                        <ul class="mt-4 space-y-3">
+                            <li class="flex space-x-3 text-sm text-gray-500">
+                                <span>- Unlimited feature promises</span>
+                            </li>
+                            <li class="flex space-x-3 text-sm font-bold text-gray-700">
+                                <span>- Fathom AI Call Integration</span>
+                            </li>
+                            <li class="flex space-x-3 text-sm text-gray-500">
+                                <span>- Auto-extract MRR & features</span>
+                            </li>
+                            <li class="flex space-x-3 text-sm text-gray-500">
+                                <span>- Priority support</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Enterprise Tier -->
+                <div class="border border-gray-200 rounded-lg shadow-sm divide-y divide-gray-200 bg-white">
+                    <div class="p-6">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900">Enterprise</h3>
+                        <p class="mt-4 text-sm text-gray-500">For larger sales teams and product orgs.</p>
+                        <p class="mt-8">
+                            <span class="text-4xl font-extrabold text-gray-900">$199</span>
+                            <span class="text-base font-medium text-gray-500">/mo</span>
+                        </p>
+                        <a href="mailto:sales@featureclose.com" class="mt-8 block w-full bg-white border border-gray-300 rounded-md py-2 text-sm font-semibold text-gray-700 text-center hover:bg-gray-50">Contact Sales</a>
+                    </div>
+                    <div class="pt-6 pb-8 px-6">
+                        <h4 class="text-sm font-medium text-gray-900 tracking-wide uppercase">What's included</h4>
+                        <ul class="mt-4 space-y-3">
+                            <li class="flex space-x-3 text-sm text-gray-500">
+                                <span>- Everything in Pro</span>
+                            </li>
+                            <li class="flex space-x-3 text-sm text-gray-500">
+                                <span>- Gong & Zoom AI integrations</span>
+                            </li>
+                            <li class="flex space-x-3 text-sm text-gray-500">
+                                <span>- Jira / Linear sync</span>
+                            </li>
+                            <li class="flex space-x-3 text-sm text-gray-500">
+                                <span>- Dedicated Success Manager</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>
