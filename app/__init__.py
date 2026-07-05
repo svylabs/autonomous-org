@@ -8,7 +8,13 @@ load_dotenv()
 def create_app():
     app = Flask(__name__, template_folder='templates')
     app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'default-dev-key')
-    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///feature_close.db'
+
+    # Use Supabase Postgres if available, else fallback to local SQLite
+    db_url = os.getenv('SUPABASE_DB_URL')
+    if not db_url:
+        db_url = 'sqlite:///dealsure.db'
+
+    app.config['SQLALCHEMY_DATABASE_URI'] = db_url
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
     db.init_app(app)

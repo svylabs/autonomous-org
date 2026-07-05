@@ -1,36 +1,26 @@
-# FeatureClose
+# DealSure
 
-FeatureClose is a lightweight B2B prototype for early-stage SaaS founders to track "Feature Promises" made to prospects, helping to prioritize engineering efforts and easily close deals once the features are shipped.
+DealSure is an AI-powered B2B SaaS tool that automatically tracks feature requests blocking your sales pipeline and helps you close the deal the moment engineering ships the code.
 
-## Problem
-Founders often lose track of which prospects wanted which features, resulting in lost MRR when features are shipped but the follow-up doesn't happen.
+## The Problem
+Founders and sales teams often lose deals because a prospect needs a specific feature (like SAML SSO or a custom integration). By the time engineering builds the feature 3 months later, sales has forgotten who asked for it, and the revenue is lost forever.
 
-## Solution
-FeatureClose tracks requested features, blocked MRR, and prospect details. When a feature is marked as "Shipped," it automatically generates a ready-to-send draft email to close the deal.
+## The Solution
+DealSure connects to your Fathom Video account to passively listen to your sales calls.
+1. **Auto-Extraction:** It detects when a missing feature blocks a deal and extracts the prospect's info, the feature, and the blocked MRR.
+2. **Prioritization:** It gives product teams a dashboard of exactly how much MRR is blocked by each feature in the backlog.
+3. **Closing:** When a feature is marked "Shipped," DealSure instantly drafts a context-aware email to re-engage the prospect and close the deal.
 
-## Requirements
-- Python 3
-- Flask
+## Stack
+- Python / Flask
+- Supabase (PostgreSQL)
+- Authlib (Google & Fathom OAuth)
+- Tailwind CSS
 
 ## Installation
+See `API_KEYS.md` for environment setup, then run:
 
-1. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-2. Run the application:
-   ```bash
-   python3 app.py
-   ```
-
-3. Open your browser and navigate to:
-   ```
-   http://localhost:5000
-   ```
-
-## Usage
-1. Add a new prospect, their contact info, the missing feature, and the blocked MRR using the form.
-2. View the dashboard to see the total blocked MRR.
-3. Click "Mark Shipped" next to a feature to move it to the shipped state.
-4. Click "Send Email Draft" to open your default email client with a pre-filled update for the prospect.
+```bash
+pip install -r requirements.txt
+python3 run.py
+```

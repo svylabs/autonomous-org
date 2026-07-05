@@ -3,4 +3,4 @@ __pycache__/
 flask.log
 instance/
 .env
-feature_close.db
+dealsure.db

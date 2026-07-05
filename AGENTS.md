@@ -9,7 +9,7 @@ This document provides instructions for AI agents working in this repository.
   - **services/**: Contains business logic and external API integrations (e.g., `fathom.py`).
   - **templates/**: Contains Jinja2 HTML templates using Tailwind CSS.
 - **run.py**: The entry point for running the Flask application.
-- **feature_close.db**: The local SQLite database (created on init).
+- **dealsure.db**: The local SQLite database (created on init).
 - **.env**: Contains environment variables (Client IDs, Secrets, Secret Key).
 
 ## Coding Conventions
