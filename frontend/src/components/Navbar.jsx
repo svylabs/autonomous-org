@@ -19,14 +19,14 @@ export default function Navbar({ user }) {
               <>
                 <Link to="/dashboard" className="text-sm font-semibold text-black hover:text-gray-700">Dashboard</Link>
                 <button onClick={() => {
-                  fetch('/api/auth/logout', { method: 'POST', credentials: 'include' })
+                  fetch(`${import.meta.env.VITE_API_URL || ''}/api/auth/logout`, { method: 'POST', credentials: 'include' })
                     .then(() => window.location.href = '/');
                 }} className="text-sm font-medium text-gray-500 hover:text-gray-900">Logout</button>
               </>
             ) : (
               <>
-                <a href="/login/google" className="text-sm font-semibold text-black hover:text-gray-700 hidden md:block">Log in</a>
-                <a href="/login/google" className="bg-black text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-gray-800 shadow-sm transition-all hover:shadow-md">Get Started</a>
+                <a href={`${import.meta.env.VITE_API_URL || ""}/login/google`} className="text-sm font-semibold text-black hover:text-gray-700 hidden md:block">Log in</a>
+                <a href={`${import.meta.env.VITE_API_URL || ""}/login/google`} className="bg-black text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-gray-800 shadow-sm transition-all hover:shadow-md">Get Started</a>
               </>
             )}
           </div>

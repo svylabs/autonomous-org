@@ -11,7 +11,7 @@ export default function Dashboard({ user }) {
   useEffect(() => {
     if (!user) return;
 
-    fetch('/api/dashboard', { credentials: 'include' })
+    fetch(`${import.meta.env.VITE_API_URL || ''}/api/dashboard`, { credentials: 'include' })
       .then(res => {
         if (!res.ok) throw new Error('Unauthorized');
         return res.json();
@@ -30,7 +30,7 @@ export default function Dashboard({ user }) {
     setFetching(true);
     setMessage('');
     try {
-      const res = await fetch('/api/fetch_fathom', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || ''}/api/fetch_fathom`, {
         method: 'POST',
         credentials: 'include'
       });
@@ -38,7 +38,7 @@ export default function Dashboard({ user }) {
       if (result.success) {
         setMessage(result.message);
         // Refresh data
-        const freshData = await fetch('/api/dashboard', { credentials: 'include' }).then(r => r.json());
+        const freshData = await fetch(`${import.meta.env.VITE_API_URL || ''}/api/dashboard`, { credentials: 'include' }).then(r => r.json());
         setData(freshData);
       } else {
         setMessage(result.error || 'Failed to import');
@@ -76,7 +76,7 @@ export default function Dashboard({ user }) {
             </div>
 
             {!user.fathom_connected ? (
-            <a href="/login/fathom" className="bg-black text-white px-5 py-2.5 rounded-lg hover:bg-gray-800 shadow-sm flex items-center space-x-2 transition-colors">
+            <a href={`${import.meta.env.VITE_API_URL || ""}/login/fathom`} className="bg-black text-white px-5 py-2.5 rounded-lg hover:bg-gray-800 shadow-sm flex items-center space-x-2 transition-colors">
                 <span>Connect Fathom</span>
             </a>
             ) : (

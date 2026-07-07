@@ -13,7 +13,8 @@ def create_app():
     app = Flask(__name__)
 
     # Enable CORS for React frontend (default vite port is 5173)
-    CORS(app, supports_credentials=True, origins=["http://localhost:5173", "http://127.0.0.1:5173"])
+    frontend_url = os.getenv("FRONTEND_URL", "http://localhost:5173")
+    CORS(app, supports_credentials=True, origins=[frontend_url, "http://localhost:5173", "http://127.0.0.1:5173"])
 
     secret = os.getenv('SECRET_KEY')
     if not secret and os.getenv('FLASK_ENV') == 'production':

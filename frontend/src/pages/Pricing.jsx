@@ -27,7 +27,7 @@ export default function Pricing({ user }) {
                               <span className="text-4xl font-extrabold text-gray-900">$29</span>
                               <span className="text-base font-medium text-gray-500">/mo</span>
                           </p>
-                          <a href="/login/google" className="mt-8 block w-full bg-blue-50 border border-blue-200 text-blue-700 rounded-md py-2 text-sm font-semibold text-center hover:bg-blue-100">Get started</a>
+                          <a href={`${import.meta.env.VITE_API_URL || ""}/login/google`} className="mt-8 block w-full bg-blue-50 border border-blue-200 text-blue-700 rounded-md py-2 text-sm font-semibold text-center hover:bg-blue-100">Get started</a>
                       </div>
                       <div className="pt-6 pb-8 px-6">
                           <h4 className="text-sm font-medium text-gray-900 tracking-wide uppercase">What's included</h4>
@@ -54,7 +54,7 @@ export default function Pricing({ user }) {
                               <span className="text-4xl font-extrabold text-gray-900">$99</span>
                               <span className="text-base font-medium text-gray-500">/mo</span>
                           </p>
-                          <a href="/login/google" className="mt-8 block w-full bg-black border border-transparent rounded-md py-2 text-sm font-semibold text-white text-center hover:bg-gray-800">Start 14-day free trial</a>
+                          <a href={`${import.meta.env.VITE_API_URL || ""}/login/google`} className="mt-8 block w-full bg-black border border-transparent rounded-md py-2 text-sm font-semibold text-white text-center hover:bg-gray-800">Start 14-day free trial</a>
                       </div>
                       <div className="pt-6 pb-8 px-6">
                           <h4 className="text-sm font-medium text-gray-900 tracking-wide uppercase">What's included</h4>

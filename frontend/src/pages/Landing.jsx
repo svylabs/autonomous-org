@@ -17,7 +17,7 @@ export default function Landing({ user }) {
                   Saproe analyzes your sales calls, detects the features customers are waiting for, and shows exactly how much revenue those missing features are blocking.
               </p>
               <div className="flex justify-center space-x-4">
-                  <a href="/login/google" className="bg-white text-black px-8 py-4 rounded-xl text-lg font-bold hover:bg-gray-100 shadow-lg hover:shadow-xl transition-all">Start Free Trial</a>
+                  <a href={`${import.meta.env.VITE_API_URL || ""}/login/google`} className="bg-white text-black px-8 py-4 rounded-xl text-lg font-bold hover:bg-gray-100 shadow-lg hover:shadow-xl transition-all">Start Free Trial</a>
               </div>
               <p className="mt-4 text-sm text-gray-400 font-medium">Built for product teams. Integrated with Fathom Video.</p>
 
