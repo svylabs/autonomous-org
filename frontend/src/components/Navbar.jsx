@@ -9,12 +9,15 @@ export default function Navbar({ user }) {
           <div className="flex items-center">
             <svg className="w-8 h-8 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
               <rect width="100" height="100" rx="20" fill="#000000"/>
-              <path d="M30 70 L50 30 L70 70 M40 50 L60 50" stroke="#FFFFFF" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+              <path d="M28 70 L28 50 M50 70 L50 35 M72 70 L72 20" stroke="#FFFFFF" strokeWidth="12" strokeLinecap="round"/>
             </svg>
             <Link to="/" className="text-2xl font-extrabold tracking-tight text-gray-900">Saproe</Link>
           </div>
           <div className="flex items-center space-x-6">
-            <Link to="/pricing" className="text-sm font-medium text-gray-500 hover:text-gray-900">Pricing</Link>
+            <a href="/#how-it-works" className="text-sm font-medium text-gray-500 hover:text-gray-900">How it Works</a>
+            <a href="/#features" className="text-sm font-medium text-gray-500 hover:text-gray-900">Features</a>
+            <a href="/#pricing" className="text-sm font-medium text-gray-500 hover:text-gray-900">Pricing</a>
+            <a href="/#about" className="text-sm font-medium text-gray-500 hover:text-gray-900">About</a>
             {user ? (
               <>
                 <Link to="/dashboard" className="text-sm font-semibold text-black hover:text-gray-700">Dashboard</Link>
