@@ -12,9 +12,16 @@ migrate = Migrate()
 def create_app():
     app = Flask(__name__)
 
-    # Enable CORS for React frontend (default vite port is 5173)
+    # Enable CORS for React frontend (default vite port is 5173, fallback is 5174, etc.)
     frontend_url = os.getenv("FRONTEND_URL", "http://localhost:5173")
-    CORS(app, supports_credentials=True, origins=[frontend_url, "http://localhost:5173", "http://127.0.0.1:5173"])
+    allowed_origins = [
+        frontend_url,
+        "http://localhost:5173", "http://127.0.0.1:5173",
+        "http://localhost:5174", "http://127.0.0.1:5174",
+        "http://localhost:5175", "http://127.0.0.1:5175",
+        "http://localhost:3000", "http://127.0.0.1:3000"
+    ]
+    CORS(app, supports_credentials=True, origins=allowed_origins)
 
     secret = os.getenv('SECRET_KEY')
     if not secret and os.getenv('FLASK_ENV') == 'production':

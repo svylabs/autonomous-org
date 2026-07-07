@@ -1,7 +1,17 @@
 import React from 'react';
 import Navbar from '../components/Navbar';
+import { loginWithGoogle } from '../firebase';
 
 export default function Landing({ user }) {
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    try {
+      await loginWithGoogle();
+      window.location.href = '/dashboard';
+    } catch (err) {
+      console.error("Login failed:", err);
+    }
+  };
   return (
     <div className="bg-white text-gray-900 font-sans antialiased min-h-screen">
       <Navbar user={user} />
@@ -17,7 +27,7 @@ export default function Landing({ user }) {
                   Analyze sales calls. Detect requested features. See exact blocked revenue.
               </p>
               <div className="flex justify-center space-x-4">
-                  <a href={`${import.meta.env.VITE_API_URL || ""}/login/google`} className="bg-white text-black px-8 py-4 rounded-xl text-lg font-bold hover:bg-gray-100 shadow-lg hover:shadow-xl transition-all">Start Free Trial</a>
+                  <button onClick={handleLogin} className="bg-white text-black px-8 py-4 rounded-xl text-lg font-bold hover:bg-gray-100 shadow-lg hover:shadow-xl transition-all">Start Free Trial</button>
               </div>
               <p className="mt-4 text-sm text-gray-400 font-medium">Built for product teams. Integrated with Fathom Video.</p>
 
@@ -167,14 +177,14 @@ export default function Landing({ user }) {
       </section>
 
       {/* Pricing */}
-      <section id="pricing" className="py-24 bg-white">
+       <section id="pricing" className="py-24 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center">
                   <h2 className="text-3xl font-extrabold text-gray-900 sm:text-4xl">
                       Simple, transparent pricing
                   </h2>
                   <p className="mt-4 text-xl text-gray-500">
-                      Priced by meetings, not seats.
+                      Priced to scale with your team.
                   </p>
               </div>
 
@@ -185,10 +195,10 @@ export default function Landing({ user }) {
                           <h3 className="text-xl font-bold text-gray-900">Starter</h3>
                           <p className="mt-4 text-sm text-gray-500">For founder-led sales.</p>
                           <p className="mt-8">
-                              <span className="text-5xl font-extrabold text-gray-900">$29</span>
+                              <span className="text-5xl font-extrabold text-gray-900">$49</span>
                               <span className="text-lg font-medium text-gray-500">/mo</span>
                           </p>
-                          <a href={`${import.meta.env.VITE_API_URL || ""}/login/google`} className="mt-8 block w-full bg-blue-50 text-blue-700 rounded-lg py-3 text-sm font-bold text-center hover:bg-blue-100 transition-colors">Get started</a>
+                          <button onClick={handleLogin} className="mt-8 block w-full bg-blue-50 text-blue-700 rounded-lg py-3 text-sm font-bold text-center hover:bg-blue-100 transition-colors">Get started</button>
                       </div>
                       <div className="pt-6 pb-8 px-8">
                           <h4 className="text-sm font-bold text-gray-900 tracking-wide uppercase">What's included</h4>
@@ -221,9 +231,9 @@ export default function Landing({ user }) {
                           <p className="mt-4 text-sm text-gray-500">For growing teams.</p>
                           <p className="mt-8">
                               <span className="text-5xl font-extrabold text-gray-900">$99</span>
-                              <span className="text-lg font-medium text-gray-500">/mo</span>
+                              <span className="text-lg font-medium text-gray-500">/mo per user</span>
                           </p>
-                          <a href={`${import.meta.env.VITE_API_URL || ""}/login/google`} className="mt-8 block w-full bg-blue-600 rounded-lg py-3 text-sm font-bold text-white text-center hover:bg-blue-700 shadow-md transition-all">Start 14-day free trial</a>
+                          <button onClick={handleLogin} className="mt-8 block w-full bg-blue-600 rounded-lg py-3 text-sm font-bold text-white text-center hover:bg-blue-700 shadow-md transition-all">Start 14-day free trial</button>
                       </div>
                       <div className="pt-6 pb-8 px-8 bg-gray-50 rounded-b-xl">
                           <h4 className="text-sm font-bold text-gray-900 tracking-wide uppercase">What's included</h4>

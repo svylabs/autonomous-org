@@ -1,7 +1,27 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { loginWithGoogle, logoutUser } from '../firebase';
 
 export default function Navbar({ user }) {
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    try {
+      await loginWithGoogle();
+      window.location.href = '/dashboard';
+    } catch (err) {
+      console.error("Login failed:", err);
+    }
+  };
+
+  const handleLogout = async () => {
+    try {
+      await logoutUser();
+      window.location.href = '/';
+    } catch (err) {
+      console.error("Logout failed:", err);
+    }
+  };
+
   return (
     <nav className="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -21,15 +41,12 @@ export default function Navbar({ user }) {
             {user ? (
               <>
                 <Link to="/dashboard" className="text-sm font-semibold text-black hover:text-gray-700">Dashboard</Link>
-                <button onClick={() => {
-                  fetch(`${import.meta.env.VITE_API_URL || ''}/api/auth/logout`, { method: 'POST', credentials: 'include' })
-                    .then(() => window.location.href = '/');
-                }} className="text-sm font-medium text-gray-500 hover:text-gray-900">Logout</button>
+                <button onClick={handleLogout} className="text-sm font-medium text-gray-500 hover:text-gray-900">Logout</button>
               </>
             ) : (
               <>
-                <a href={`${import.meta.env.VITE_API_URL || ""}/login/google`} className="text-sm font-semibold text-black hover:text-gray-700 hidden md:block">Log in</a>
-                <a href={`${import.meta.env.VITE_API_URL || ""}/login/google`} className="bg-black text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-gray-800 shadow-sm transition-all hover:shadow-md">Get Started</a>
+                <button onClick={handleLogin} className="text-sm font-semibold text-black hover:text-gray-700 hidden md:block">Log in</button>
+                <button onClick={handleLogin} className="bg-black text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-gray-800 shadow-sm transition-all hover:shadow-md">Get Started</button>
               </>
             )}
           </div>
@@ -38,3 +55,4 @@ export default function Navbar({ user }) {
     </nav>
   );
 }
+

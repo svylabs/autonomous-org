@@ -1,7 +1,17 @@
 import React from 'react';
 import Navbar from '../components/Navbar';
+import { loginWithGoogle } from '../firebase';
 
 export default function Pricing({ user }) {
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    try {
+      await loginWithGoogle();
+      window.location.href = '/dashboard';
+    } catch (err) {
+      console.error("Login failed:", err);
+    }
+  };
   return (
     <div className="bg-gray-50 text-gray-900 font-sans min-h-screen">
       <Navbar user={user} />
@@ -13,7 +23,7 @@ export default function Pricing({ user }) {
                       Simple, transparent pricing
                   </h2>
                   <p className="mt-4 text-xl text-gray-500">
-                      Priced based on meeting volume, not seats.
+                      Priced to scale with your team.
                   </p>
               </div>
 
@@ -24,10 +34,10 @@ export default function Pricing({ user }) {
                           <h3 className="text-lg leading-6 font-medium text-gray-900">Starter</h3>
                           <p className="mt-4 text-sm text-gray-500">Perfect for founder-led sales teams.</p>
                           <p className="mt-8">
-                              <span className="text-4xl font-extrabold text-gray-900">$29</span>
+                              <span className="text-4xl font-extrabold text-gray-900">$49</span>
                               <span className="text-base font-medium text-gray-500">/mo</span>
                           </p>
-                          <a href={`${import.meta.env.VITE_API_URL || ""}/login/google`} className="mt-8 block w-full bg-blue-50 border border-blue-200 text-blue-700 rounded-md py-2 text-sm font-semibold text-center hover:bg-blue-100">Get started</a>
+                           <button onClick={handleLogin} className="mt-8 block w-full bg-blue-50 border border-blue-200 text-blue-700 rounded-md py-2 text-sm font-semibold text-center hover:bg-blue-100">Get started</button>
                       </div>
                       <div className="pt-6 pb-8 px-6">
                           <h4 className="text-sm font-medium text-gray-900 tracking-wide uppercase">What's included</h4>
@@ -52,9 +62,9 @@ export default function Pricing({ user }) {
                           <p className="mt-4 text-sm text-gray-500">For growing teams tracking large backlogs.</p>
                           <p className="mt-8">
                               <span className="text-4xl font-extrabold text-gray-900">$99</span>
-                              <span className="text-base font-medium text-gray-500">/mo</span>
+                              <span className="text-base font-medium text-gray-500">/mo per user</span>
                           </p>
-                          <a href={`${import.meta.env.VITE_API_URL || ""}/login/google`} className="mt-8 block w-full bg-black border border-transparent rounded-md py-2 text-sm font-semibold text-white text-center hover:bg-gray-800">Start 14-day free trial</a>
+                           <button onClick={handleLogin} className="mt-8 block w-full bg-black border border-transparent rounded-md py-2 text-sm font-semibold text-white text-center hover:bg-gray-800">Start 14-day free trial</button>
                       </div>
                       <div className="pt-6 pb-8 px-6">
                           <h4 className="text-sm font-medium text-gray-900 tracking-wide uppercase">What's included</h4>
