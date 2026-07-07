@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, session, redirect, url_for
-from app.models import User, FeaturePromise, db
+from app.models import User, FeatureCluster, db
 
 main_bp = Blueprint('main', __name__)
 
@@ -19,37 +19,11 @@ def dashboard():
         return redirect(url_for('main.index'))
 
     user = User.query.get(session['user_id'])
-    promises = FeaturePromise.query.filter_by(user_id=user.id).order_by(FeaturePromise.is_shipped.asc(), FeaturePromise.blocked_mrr.desc()).all()
-
-    total_blocked_mrr = sum(p.blocked_mrr for p in promises if not p.is_shipped)
-
-    import urllib.parse
-    processed_promises = []
-    for p in promises:
-        p_dict = {
-            'id': p.id,
-            'prospect_name': p.prospect_name,
-            'prospect_email': p.prospect_email,
-            'requested_feature': p.requested_feature,
-            'blocked_mrr': p.blocked_mrr,
-            'is_shipped': p.is_shipped
-        }
-        if p.is_shipped:
-            subject = urllib.parse.quote(f"Update regarding {p.requested_feature}")
-            body = urllib.parse.quote(f"Hi {p.prospect_name},\n\nGreat news! We just shipped the {p.requested_feature} feature we discussed. I'd love to show it to you.\n\nBest,\nFounder")
-            p_dict['mailto_link'] = f"mailto:{p.prospect_email}?subject={subject}&body={body}"
-        processed_promises.append(p_dict)
-
-    return render_template('dashboard.html', user=user, promises=processed_promises, total_blocked_mrr=total_blocked_mrr)
-
-@main_bp.route('/ship/<int:promise_id>', methods=('POST',))
-def ship_feature(promise_id):
-    if 'user_id' not in session:
+    if not user:
+        session.pop('user_id', None)
         return redirect(url_for('main.index'))
+    clusters = FeatureCluster.query.filter_by(user_id=user.id).order_by(FeatureCluster.blocked_arr.desc()).all()
 
-    promise = FeaturePromise.query.filter_by(id=promise_id, user_id=session['user_id']).first()
-    if promise:
-        promise.is_shipped = True
-        db.session.commit()
+    total_blocked_arr = sum(c.blocked_arr for c in clusters)
 
-    return redirect(url_for('main.dashboard'))
+    return render_template('dashboard.html', user=user, clusters=clusters, total_blocked_arr=total_blocked_arr)

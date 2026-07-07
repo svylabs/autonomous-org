@@ -1,15 +1,14 @@
-# DealSure - API Keys and Environment Setup
+# Saproe - API Keys and Environment Setup
 
-To run DealSure in production (or a full development environment), you need to configure several API keys and integrations.
+To run Saproe in production (or a full development environment), you need to configure several API keys and integrations.
 
 Create a `.env` file in the root directory based on the following required keys.
 
-## 1. Supabase (PostgreSQL Database)
-We use Supabase for the PostgreSQL backend.
-- Go to [Supabase](https://supabase.com/).
-- Create a new project.
-- Navigate to **Project Settings -> Database** and copy the Connection String (URI).
-- **Key required:**
+## 1. PostgreSQL Database
+We use Postgres (e.g., Supabase, Heroku, Render) for the backend database.
+- Provide the connection string. Saproe checks for `DATABASE_URL` first, then falls back to `SUPABASE_DB_URL`.
+- **Keys required (Provide one):**
+  - `DATABASE_URL`: e.g., `postgresql://user:pass@host:5432/dbname`
   - `SUPABASE_DB_URL`: e.g., `postgresql://postgres.[YOUR_PROJECT_ID]:[YOUR_PASSWORD]@aws-0-us-west-1.pooler.supabase.com:6543/postgres`
 
 ## 2. Google OAuth
@@ -42,7 +41,7 @@ Required for secure session cookies.
 ```env
 SECRET_KEY=your_secure_random_string
 
-SUPABASE_DB_URL=postgresql://...
+DATABASE_URL=postgresql://...
 
 GOOGLE_CLIENT_ID=your_google_client_id
 GOOGLE_CLIENT_SECRET=your_google_client_secret

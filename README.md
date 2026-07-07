@@ -1,19 +1,20 @@
-# DealSure
+# Saproe
 
-DealSure is an AI-powered B2B SaaS tool that automatically tracks feature requests blocking your sales pipeline and helps you close the deal the moment engineering ships the code.
+Saproe analyzes your sales calls, detects the features customers are waiting for, and shows exactly how much revenue those missing features are blocking.
 
-## The Problem
-Founders and sales teams often lose deals because a prospect needs a specific feature (like SAML SSO or a custom integration). By the time engineering builds the feature 3 months later, sales has forgotten who asked for it, and the revenue is lost forever.
+## The Vision
+Turn customer conversations into prioritized product work backed by revenue.
+Product teams need to make roadmap decisions based on actual customer feedback and blocked revenue, rather than relying on whoever yells the loudest.
 
-## The Solution
-DealSure connects to your Fathom Video account to passively listen to your sales calls.
-1. **Auto-Extraction:** It detects when a missing feature blocks a deal and extracts the prospect's info, the feature, and the blocked MRR.
-2. **Prioritization:** It gives product teams a dashboard of exactly how much MRR is blocked by each feature in the backlog.
-3. **Closing:** When a feature is marked "Shipped," DealSure instantly drafts a context-aware email to re-engage the prospect and close the deal.
+## The MVP
+- **Fathom Integration:** Automatically connects to your Fathom Video account to listen to your sales calls.
+- **AI Extraction:** Extracts product signals, identifying missing features, compliance requests, and integrations.
+- **Clustering:** Automatically merges similar requests (e.g., "SAML", "Okta", "Azure AD" merge into "Enterprise SSO").
+- **Revenue Attribution:** Ranks the clustered features by blocked ARR, number of customers affected, and provides the raw transcript evidence.
 
 ## Stack
 - Python / Flask
-- Supabase (PostgreSQL)
+- Supabase (PostgreSQL) / Alembic (Flask-Migrate)
 - Authlib (Google & Fathom OAuth)
 - Tailwind CSS
 
@@ -22,5 +23,6 @@ See `API_KEYS.md` for environment setup, then run:
 
 ```bash
 pip install -r requirements.txt
+flask db upgrade
 python3 run.py
 ```

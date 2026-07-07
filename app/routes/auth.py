@@ -1,5 +1,5 @@
 import os
-from flask import Blueprint, redirect, url_for, session, request
+from flask import Blueprint, abort, redirect, url_for, session, request
 from authlib.integrations.flask_client import OAuth
 from app.models import db, User
 
@@ -38,6 +38,8 @@ def login_google():
 
 @auth_bp.route('/auth/google/callback/mock')
 def authorize_google_mock():
+    if os.getenv('FLASK_ENV') != 'development' and 'mock' not in os.getenv('GOOGLE_CLIENT_ID', ''):
+        abort(404)
     # Mock login for testing/sandbox
     email = "testfounder@yc.com"
     name = "Test Founder"
@@ -90,6 +92,8 @@ def login_fathom():
 
 @auth_bp.route('/auth/fathom/callback/mock')
 def authorize_fathom_mock():
+    if os.getenv('FLASK_ENV') != 'development' and 'mock' not in os.getenv('FATHOM_CLIENT_ID', ''):
+        abort(404)
     if 'user_id' not in session:
         return redirect(url_for('auth.login_google'))
 
