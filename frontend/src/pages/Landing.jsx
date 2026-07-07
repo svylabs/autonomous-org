@@ -14,7 +14,7 @@ export default function Landing({ user }) {
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">product work backed by revenue.</span>
               </h1>
               <p className="mt-4 max-w-2xl text-xl text-gray-300 mx-auto mb-10 leading-relaxed">
-                  Saproe analyzes your sales calls, detects the features customers are waiting for, and shows exactly how much revenue those missing features are blocking.
+                  Analyze sales calls. Detect requested features. See exact blocked revenue.
               </p>
               <div className="flex justify-center space-x-4">
                   <a href={`${import.meta.env.VITE_API_URL || ""}/login/google`} className="bg-white text-black px-8 py-4 rounded-xl text-lg font-bold hover:bg-gray-100 shadow-lg hover:shadow-xl transition-all">Start Free Trial</a>
@@ -61,7 +61,7 @@ export default function Landing({ user }) {
       <section id="how-it-works" className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 className="text-3xl font-extrabold text-gray-900 mb-4">How Saproe Works</h2>
-            <p className="text-xl text-gray-500 mb-16 max-w-3xl mx-auto">From raw customer conversations to prioritized product roadmap in three steps.</p>
+            <p className="text-xl text-gray-500 mb-16 max-w-3xl mx-auto">Three steps to a prioritized roadmap.</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-10 relative">
                 {/* Decorative Line */}
                 <div className="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gray-100 -z-10 transform -translate-y-1/2"></div>
@@ -71,21 +71,21 @@ export default function Landing({ user }) {
                         <span className="text-2xl font-bold text-blue-600">1</span>
                     </div>
                     <h3 className="text-xl font-bold text-gray-900 mb-3">Connect Sources</h3>
-                    <p className="text-gray-600">Integrate with Fathom or upload transcripts. Saproe automatically ingests your customer calls.</p>
+                    <p className="text-gray-600">Integrate with Fathom or upload transcripts. Ingest calls automatically.</p>
                 </div>
                 <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 z-10 relative">
                     <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
                         <span className="text-2xl font-bold text-blue-600">2</span>
                     </div>
                     <h3 className="text-xl font-bold text-gray-900 mb-3">AI Analysis</h3>
-                    <p className="text-gray-600">Our models extract feature requests, cluster similar needs, and identify blocked revenue.</p>
+                    <p className="text-gray-600">Extract requests. Cluster needs. Identify blocked revenue.</p>
                 </div>
                 <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 z-10 relative">
                     <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
                         <span className="text-2xl font-bold text-blue-600">3</span>
                     </div>
                     <h3 className="text-xl font-bold text-gray-900 mb-3">Prioritize & Build</h3>
-                    <p className="text-gray-600">View a clean dashboard of product priorities ranked by exact dollar amount of blocked ARR.</p>
+                    <p className="text-gray-600">View product priorities ranked by blocked ARR.</p>
                 </div>
             </div>
         </div>
@@ -96,21 +96,21 @@ export default function Landing({ user }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
                 <h2 className="text-3xl font-extrabold text-gray-900">Everything you need to bridge the gap</h2>
-                <p className="mt-4 text-xl text-gray-500">Stop guessing what to build next. Use hard data.</p>
+                <p className="mt-4 text-xl text-gray-500">Stop guessing. Use hard data.</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-24">
                 <div>
                     <h3 className="text-2xl font-bold text-gray-900 mb-4">Intelligent Feature Clustering</h3>
-                    <p className="text-lg text-gray-600 mb-6">"SSO", "SAML", and "Okta integration" all mean the same thing. Saproe's AI understands context and groups similar requests into single product initiatives automatically.</p>
+                    <p className="text-lg text-gray-600 mb-6">Saproe's AI understands context. It automatically groups similar requests.</p>
                     <ul className="space-y-3">
                         <li className="flex items-center text-gray-700">
                             <svg className="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
-                            Semantic understanding of feature requests
+                            Semantic understanding
                         </li>
                         <li className="flex items-center text-gray-700">
                             <svg className="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
-                            Auto-merging of duplicates
+                            Auto-merging
                         </li>
                     </ul>
                 </div>
@@ -150,7 +150,7 @@ export default function Landing({ user }) {
                 </div>
                 <div className="order-1 md:order-2">
                     <h3 className="text-2xl font-bold text-gray-900 mb-4">Direct Revenue Attribution</h3>
-                    <p className="text-lg text-gray-600 mb-6">Stop prioritizing based on who shouts the loudest. Saproe ties every feature request directly to the deal size of the prospect who asked for it.</p>
+                    <p className="text-lg text-gray-600 mb-6">Tie feature requests to prospect deal size. Prioritize by blocked revenue.</p>
                     <ul className="space-y-3">
                         <li className="flex items-center text-gray-700">
                             <svg className="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
@@ -158,7 +158,7 @@ export default function Landing({ user }) {
                         </li>
                         <li className="flex items-center text-gray-700">
                             <svg className="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
-                            Track feature urgency over time
+                            Track feature urgency
                         </li>
                     </ul>
                 </div>
@@ -174,7 +174,7 @@ export default function Landing({ user }) {
                       Simple, transparent pricing
                   </h2>
                   <p className="mt-4 text-xl text-gray-500">
-                      Priced based on meeting volume, not seats.
+                      Priced by meetings, not seats.
                   </p>
               </div>
 
@@ -183,7 +183,7 @@ export default function Landing({ user }) {
                   <div className="border border-gray-200 rounded-xl shadow-sm divide-y divide-gray-200 bg-white w-full">
                       <div className="p-8">
                           <h3 className="text-xl font-bold text-gray-900">Starter</h3>
-                          <p className="mt-4 text-sm text-gray-500">Perfect for founder-led sales teams.</p>
+                          <p className="mt-4 text-sm text-gray-500">For founder-led sales.</p>
                           <p className="mt-8">
                               <span className="text-5xl font-extrabold text-gray-900">$29</span>
                               <span className="text-lg font-medium text-gray-500">/mo</span>
@@ -218,7 +218,7 @@ export default function Landing({ user }) {
                       </div>
                       <div className="p-8">
                           <h3 className="text-xl font-bold text-gray-900">Team</h3>
-                          <p className="mt-4 text-sm text-gray-500">For growing teams tracking large backlogs.</p>
+                          <p className="mt-4 text-sm text-gray-500">For growing teams.</p>
                           <p className="mt-8">
                               <span className="text-5xl font-extrabold text-gray-900">$99</span>
                               <span className="text-lg font-medium text-gray-500">/mo</span>
@@ -252,10 +252,10 @@ export default function Landing({ user }) {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 className="text-3xl font-extrabold mb-8">Why we built Saproe</h2>
             <p className="text-xl text-gray-300 leading-relaxed mb-8">
-                As former product managers and sales leaders, we experienced the constant friction between what sales needs to close deals and what product decides to build. Spreadsheets, Jira tickets, and anecdotal Slack messages weren't enough.
+                Sales needs to close deals. Product needs to build. Spreadsheets and Slack aren't enough.
             </p>
             <p className="text-xl text-gray-300 leading-relaxed">
-                We built Saproe to provide undeniable truth: tying product requests directly to the revenue they block, straight from the customer's mouth.
+                We built Saproe for undeniable truth. Tie product requests to blocked revenue.
             </p>
         </div>
       </section>
