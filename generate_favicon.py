@@ -1,7 +1,0 @@
-svg_content = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" rx="20" fill="#000000"/>
-  <path d="M30 70 L50 30 L70 70 M40 50 L60 50" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-</svg>"""
-
-with open("app/static/favicon.svg", "w") as f:
-    f.write(svg_content)

@@ -1,29 +1,48 @@
-from flask import Blueprint, render_template, session, redirect, url_for
+from flask import Blueprint, jsonify, session
 from app.models import User, FeatureCluster, db
 
 main_bp = Blueprint('main', __name__)
 
-@main_bp.route('/')
-def index():
-    if 'user_id' in session:
-        return redirect(url_for('main.dashboard'))
-    return render_template('landing.html')
-
-@main_bp.route('/pricing')
-def pricing():
-    return render_template('pricing.html')
-
-@main_bp.route('/dashboard')
-def dashboard():
+@main_bp.route('/api/dashboard')
+def dashboard_data():
     if 'user_id' not in session:
-        return redirect(url_for('main.index'))
+        return jsonify({"error": "Unauthorized"}), 401
 
     user = User.query.get(session['user_id'])
     if not user:
         session.pop('user_id', None)
-        return redirect(url_for('main.index'))
+        return jsonify({"error": "Unauthorized"}), 401
+
     clusters = FeatureCluster.query.filter_by(user_id=user.id).order_by(FeatureCluster.blocked_arr.desc()).all()
 
     total_blocked_arr = sum(c.blocked_arr for c in clusters)
 
-    return render_template('dashboard.html', user=user, clusters=clusters, total_blocked_arr=total_blocked_arr)
+    clusters_data = []
+    for c in clusters:
+        signals_data = []
+        for s in c.signals:
+            signals_data.append({
+                "id": s.id,
+                "raw_feature_name": s.raw_feature_name,
+                "evidence_quote": s.evidence_quote,
+                "confidence_score": s.confidence_score,
+                "is_hard_blocker": s.is_hard_blocker,
+                "arr_value": s.arr_value,
+                "meeting_date": s.meeting_date.isoformat()
+            })
+
+        clusters_data.append({
+            "id": c.id,
+            "name": c.name,
+            "blocked_arr": c.blocked_arr,
+            "deals_count": c.deals_count,
+            "mentions": c.mentions,
+            "last_mentioned": c.last_mentioned.isoformat(),
+            "trend": c.trend,
+            "signals": signals_data
+        })
+
+    return jsonify({
+        "total_blocked_arr": total_blocked_arr,
+        "clusters": clusters_data
+    })

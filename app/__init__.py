@@ -3,13 +3,18 @@ from flask import Flask
 from app.models import db
 from dotenv import load_dotenv
 from flask_migrate import Migrate
+from flask_cors import CORS
 
 load_dotenv()
 
 migrate = Migrate()
 
 def create_app():
-    app = Flask(__name__, template_folder='templates')
+    app = Flask(__name__)
+
+    # Enable CORS for React frontend (default vite port is 5173)
+    CORS(app, supports_credentials=True, origins=["http://localhost:5173", "http://127.0.0.1:5173"])
+
     secret = os.getenv('SECRET_KEY')
     if not secret and os.getenv('FLASK_ENV') == 'production':
         raise ValueError("No SECRET_KEY set for production application")

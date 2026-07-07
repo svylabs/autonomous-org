@@ -1,38 +1,35 @@
-from flask import Blueprint, redirect, url_for, session, flash
+from flask import Blueprint, jsonify, session
 from app.models import db, User, FeatureCluster, FeatureSignal
 from app.services.fathom import fetch_recent_meetings, process_fathom_meeting
 
 dashboard_bp = Blueprint('dashboard', __name__)
 
-@dashboard_bp.route('/fetch_fathom')
+@dashboard_bp.route('/api/fetch_fathom', methods=['POST'])
 def fetch_fathom_data():
     if 'user_id' not in session:
-        return redirect(url_for('main.index'))
+        return jsonify({"error": "Unauthorized"}), 401
 
     user = User.query.get(session['user_id'])
     if not user:
         session.pop('user_id', None)
-        return redirect(url_for('main.index'))
+        return jsonify({"error": "Unauthorized"}), 401
 
     if not user.fathom_access_token:
-        flash('You must connect your Fathom account first.', 'error')
-        return redirect(url_for('main.dashboard'))
+        return jsonify({"error": "Fathom account not connected"}), 400
 
     try:
         meetings = fetch_recent_meetings(user.fathom_access_token)
 
         added_signals = 0
         for meeting in meetings:
-            # We defer the actual logic of extracting and clustering to the service layer
             if process_fathom_meeting(user.id, meeting):
                 added_signals += 1
 
-        if added_signals > 0:
-            flash(f'Successfully imported {added_signals} new product signals from Fathom!', 'success')
-        else:
-            flash('No new product signals found in recent meetings.', 'info')
+        return jsonify({
+            "success": True,
+            "added_signals": added_signals,
+            "message": f"Successfully imported {added_signals} new product signals." if added_signals > 0 else "No new signals found."
+        })
 
     except Exception as e:
-        flash(f'Error fetching Fathom data: {str(e)}', 'error')
-
-    return redirect(url_for('main.dashboard'))
+        return jsonify({"error": str(e)}), 500

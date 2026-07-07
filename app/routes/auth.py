@@ -1,10 +1,12 @@
 import os
-from flask import Blueprint, abort, redirect, url_for, session, request
+from flask import Blueprint, redirect, url_for, session, request, abort, jsonify
 from authlib.integrations.flask_client import OAuth
 from app.models import db, User
 
 auth_bp = Blueprint('auth', __name__)
 oauth = OAuth()
+
+FRONTEND_URL = os.getenv('FRONTEND_URL', 'http://localhost:5173')
 
 def init_oauth(app):
     oauth.init_app(app)
@@ -29,6 +31,24 @@ def init_oauth(app):
         }
     )
 
+@auth_bp.route('/api/auth/me')
+def me():
+    if 'user_id' not in session:
+        return jsonify({"authenticated": False}), 401
+    user = User.query.get(session['user_id'])
+    if not user:
+        session.pop('user_id', None)
+        return jsonify({"authenticated": False}), 401
+    return jsonify({
+        "authenticated": True,
+        "user": {
+            "id": user.id,
+            "name": user.name,
+            "email": user.email,
+            "fathom_connected": bool(user.fathom_access_token)
+        }
+    })
+
 @auth_bp.route('/login/google')
 def login_google():
     if os.getenv('FLASK_ENV') == 'development' or 'mock' in os.getenv('GOOGLE_CLIENT_ID', 'mock'):
@@ -38,7 +58,7 @@ def login_google():
 
 @auth_bp.route('/auth/google/callback/mock')
 def authorize_google_mock():
-    if os.getenv('FLASK_ENV') != 'development' and 'mock' not in os.getenv('GOOGLE_CLIENT_ID', ''):
+    if os.getenv('FLASK_ENV') != 'development' and 'mock' not in os.getenv('GOOGLE_CLIENT_ID', 'mock'):
         abort(404)
     # Mock login for testing/sandbox
     email = "testfounder@yc.com"
@@ -52,7 +72,7 @@ def authorize_google_mock():
         db.session.commit()
 
     session['user_id'] = user.id
-    return redirect(url_for('main.dashboard'))
+    return redirect(f"{FRONTEND_URL}/dashboard")
 
 @auth_bp.route('/auth/google/callback')
 def authorize_google():
@@ -72,17 +92,17 @@ def authorize_google():
 
         session['user_id'] = user.id
 
-    return redirect(url_for('main.dashboard'))
+    return redirect(f"{FRONTEND_URL}/dashboard")
 
-@auth_bp.route('/logout')
+@auth_bp.route('/api/auth/logout', methods=['POST'])
 def logout():
     session.pop('user_id', None)
-    return redirect(url_for('main.index'))
+    return jsonify({"success": True})
 
 @auth_bp.route('/login/fathom')
 def login_fathom():
     if 'user_id' not in session:
-        return redirect(url_for('auth.login_google'))
+        return redirect(f"{FRONTEND_URL}/login")
 
     if os.getenv('FLASK_ENV') == 'development' or 'mock' in os.getenv('FATHOM_CLIENT_ID', 'mock'):
         return redirect(url_for('auth.authorize_fathom_mock'))
@@ -92,22 +112,22 @@ def login_fathom():
 
 @auth_bp.route('/auth/fathom/callback/mock')
 def authorize_fathom_mock():
-    if os.getenv('FLASK_ENV') != 'development' and 'mock' not in os.getenv('FATHOM_CLIENT_ID', ''):
+    if os.getenv('FLASK_ENV') != 'development' and 'mock' not in os.getenv('FATHOM_CLIENT_ID', 'mock'):
         abort(404)
     if 'user_id' not in session:
-        return redirect(url_for('auth.login_google'))
+        return redirect(f"{FRONTEND_URL}/login")
 
     user = User.query.get(session['user_id'])
     user.fathom_access_token = 'mock_fathom_access_token_123'
     user.fathom_refresh_token = 'mock_fathom_refresh_token_456'
     user.fathom_expires_at = 9999999999
     db.session.commit()
-    return redirect(url_for('main.dashboard'))
+    return redirect(f"{FRONTEND_URL}/dashboard")
 
 @auth_bp.route('/auth/fathom/callback')
 def authorize_fathom():
     if 'user_id' not in session:
-        return redirect(url_for('auth.login_google'))
+        return redirect(f"{FRONTEND_URL}/login")
 
     token = oauth.fathom.authorize_access_token()
     user = User.query.get(session['user_id'])
@@ -117,4 +137,4 @@ def authorize_fathom():
         user.fathom_expires_at = token.get('expires_at')
         db.session.commit()
 
-    return redirect(url_for('main.dashboard'))
+    return redirect(f"{FRONTEND_URL}/dashboard")
